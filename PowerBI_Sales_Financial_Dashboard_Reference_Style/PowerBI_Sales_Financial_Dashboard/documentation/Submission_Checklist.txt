@@ -1,0 +1,7 @@
+SUBMISSION CHECKLIST
+[ ] Download the official Kaggle Sample Superstore dataset if required by instructor.
+[ ] Replace the included synthetic practice CSV with the Kaggle CSV (keep expected field names).
+[ ] Open Power BI Desktop and follow documentation/Build_Guide.md.
+[ ] Create and save Sales_Financial_Performance_Dashboard.pbix.
+[ ] Check slicers, cross-filtering, date trend and navigation.
+[ ] Submit the PBIX plus presentation/PowerBI_Project_Summary.pptx and README.

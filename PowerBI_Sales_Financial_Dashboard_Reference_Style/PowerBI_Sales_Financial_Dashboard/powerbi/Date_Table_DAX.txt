@@ -1,0 +1,19 @@
+Date =
+VAR MinDate = MINX(Orders, Orders[Order Date])
+VAR MaxDate = MAXX(Orders, Orders[Order Date])
+RETURN
+ADDCOLUMNS(
+    CALENDAR(DATE(YEAR(MinDate),1,1), DATE(YEAR(MaxDate),12,31)),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month", FORMAT([Date], "MMM"),
+    "Year Month", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "Day", DAY([Date]),
+    "Weekday", FORMAT([Date], "ddd")
+)
+
+-- After creating this table:
+-- 1. Mark as date table using Date[Date].
+-- 2. Create active 1:* relationship Date[Date] -> Orders[Order Date].
+-- 3. Sort Date[Month] by Date[Month Number].

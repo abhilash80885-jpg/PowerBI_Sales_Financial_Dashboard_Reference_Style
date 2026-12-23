@@ -1,0 +1,62 @@
+-- Create these measures in Power BI (Modeling > New measure)
+Total Sales = SUM(Orders[Sales])
+
+Total Profit = SUM(Orders[Profit])
+
+Total Orders = DISTINCTCOUNT(Orders[Order ID])
+
+Total Customers = DISTINCTCOUNT(Orders[Customer ID])
+
+Total Quantity = SUM(Orders[Quantity])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Average Discount % = AVERAGE(Orders[Discount])
+
+Sales Previous Year =
+CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+
+Sales YoY Change = [Total Sales] - [Sales Previous Year]
+
+Sales YoY Growth % =
+DIVIDE([Sales YoY Change], [Sales Previous Year], 0)
+
+Profit Previous Year =
+CALCULATE([Total Profit], SAMEPERIODLASTYEAR('Date'[Date]))
+
+Profit YoY Growth % =
+DIVIDE([Total Profit] - [Profit Previous Year], [Profit Previous Year], 0)
+
+Sales YTD = TOTALYTD([Total Sales], 'Date'[Date])
+
+Profit YTD = TOTALYTD([Total Profit], 'Date'[Date])
+
+Orders per Customer = DIVIDE([Total Orders], [Total Customers], 0)
+
+Shipping Days =
+AVERAGEX(Orders, DATEDIFF(Orders[Order Date], Orders[Ship Date], DAY))
+
+Loss-Making Sales =
+CALCULATE([Total Sales], FILTER(Orders, Orders[Profit] < 0))
+
+-- Optional calculated column in Orders
+Profit Band =
+IF(Orders[Profit] < 0, "Loss", IF(Orders[Profit] < 50, "Low Profit", "High Profit"))
+
+
+-- Executive reference layout add-on
+Revenue per Customer = DIVIDE([Total Sales], [Total Customers], 0)
+
+Total Sales Previous Month = CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH))
+
+Sales MoM Growth % = DIVIDE([Total Sales] - [Total Sales Previous Month], [Total Sales Previous Month], 0)
+
+Total Orders Previous Month = CALCULATE([Total Orders], DATEADD('Date'[Date], -1, MONTH))
+
+Orders MoM Growth % = DIVIDE([Total Orders] - [Total Orders Previous Month], [Total Orders Previous Month], 0)
+
+Total Profit Previous Month = CALCULATE([Total Profit], DATEADD('Date'[Date], -1, MONTH))
+
+Profit MoM Growth % = DIVIDE([Total Profit] - [Total Profit Previous Month], [Total Profit Previous Month], 0)
